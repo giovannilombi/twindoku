@@ -230,6 +230,25 @@ button, .cell { touch-action: manipulation; -webkit-tap-highlight-color: transpa
 .wsw { width: 18px; height: 6px; background: var(--window); border-radius: 2px; box-shadow: 0 0 0 1.5px var(--ink); }
 .nsw { font-weight: 700; color: var(--accent); }
 
+/* ---------- accusa anticipata (dall'8×8 in su, dopo aver messo la vittima sulla mappa) ---------- */
+.early { border: 0; font-family: var(--display); font-size: 13px; color: #fff; background: var(--red); padding: 7px 11px 4px; border-radius: 4px; box-shadow: inset 0 0 0 2px #8f1f1a, var(--shadow); transform: rotate(-1.2deg); text-shadow: none; white-space: nowrap; }
+.early:hover { background: #e04a45; }
+.early.off { background: rgba(251, 248, 239, .6); color: var(--ink); box-shadow: inset 0 0 0 2px rgba(43, 33, 24, .4); transform: none; }
+.early .sh { display: none; }
+.stake { display: inline-block; background: var(--postit); padding: 6px 12px; font-family: var(--hand); font-size: 17.5px; box-shadow: var(--shadow); transform: rotate(-.5deg); }
+.stake b { color: var(--red); letter-spacing: 2px; }
+.lineup button { position: relative; }
+.lineup button[aria-pressed="true"] .ph { box-shadow: 0 0 0 4px var(--red), 0 6px 12px rgba(40, 22, 6, .5); transform: translateY(-4px) scale(1.06); }
+.lineup button[aria-pressed="true"] b { background: var(--red); color: #fff; padding: 0 6px; border-radius: 3px; }
+.lineup button.cleared { cursor: not-allowed; }
+.lineup button.cleared .ph { filter: grayscale(.9) opacity(.5); transform: none; }
+.lineup button.cleared b, .lineup button.cleared small { opacity: .5; }
+.lineup button.cleared::after, .person.cleared::before { content: "INNOCENTE"; position: absolute; font-family: var(--display); letter-spacing: 1px; color: var(--green); border: 2px solid var(--green); background: rgba(251, 248, 239, .92); white-space: nowrap; }
+.lineup button.cleared::after { left: 50%; top: 38px; transform: translate(-50%, -50%) rotate(-12deg); font-size: 11px; padding: 3px 4px 0; }
+.person.cleared::before { left: -4px; top: -8px; z-index: 3; font-size: var(--sf, 11px); padding: 4px 5px 1px; border-radius: 3px; transform: rotate(-6deg); }
+.m-photo.tiny .person.cleared::before, .m-mini .person.cleared::before, .m-dock .person.cleared::before { content: "✔"; font-family: system-ui, sans-serif; font-size: 11px; padding: 0 4px; border-radius: 999px; transform: none; left: -3px; top: -5px; }
+.m-name .person.cleared::before { display: none; }
+
 /* ---------- finestre ---------- */
 .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(40, 26, 12, .72); display: flex; align-items: center; justify-content: center; padding: 16px; padding-top: max(16px, env(safe-area-inset-top, 0px)); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
 .modal { background: var(--paper); max-width: 660px; width: 100%; max-height: 100%; overflow: auto; padding: 22px; box-shadow: 0 20px 50px rgba(20, 10, 0, .6); border-top: 26px solid var(--folder); animation: pop .22s ease-out; }
@@ -410,6 +429,8 @@ form.inline .btn { margin-bottom: 10px; padding-block: 12px; }
   .m-dock .person.placed .ph { filter: grayscale(.8) opacity(.55); }
   .m-dock .person.placed .nm b::after { content: " ✓"; }
   .legend-card .body { max-height: 26vh; }
+  .early { padding: 6px 8px 3px; font-size: 12px; } .early .full { display: none; } .early .sh { display: inline; }
+  .layout.has-early #found { display: none; }
   .verdict { flex-direction: column; align-items: flex-start; }
   .layout.go-l > section, .layout.go-l > * > .story, .layout.go-l > * > .clues-card, .layout.go-l > * > .legend-card, .layout.go-l > * > .tray-card { animation: inL .22s ease-out; }
   .layout.go-r > section, .layout.go-r > * > .story, .layout.go-r > * > .clues-card, .layout.go-r > * > .legend-card, .layout.go-r > * > .tray-card { animation: inR .22s ease-out; }

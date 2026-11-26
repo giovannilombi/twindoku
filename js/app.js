@@ -65,7 +65,7 @@ const helpersOn = () => store.get('gq3:helpers', false);
 const isOpen = k => store.get(`gq3:${k}`, true); // fascicolo e legenda aperti o richiusi
 const saveKey = () => acc.ns(`case:${S.key}`);
 function save() {
-  store.set(saveKey(), { place: S.place, marks: [...S.marks], hints: S.hints, elapsed: S.elapsed, solved: S.solved, accused: S.accused, struck: [...S.struck] });
+  store.set(saveKey(), { place: S.place, marks: [...S.marks], hints: S.hints, elapsed: S.elapsed, solved: S.solved, accused: S.accused, struck: [...S.struck], cleared: [...S.cleared] });
 }
 
 async function openCase(id) {
@@ -74,10 +74,10 @@ async function openCase(id) {
   let C;
   try { C = await loadCase(id); } catch (e) { setStatus("Non riesco a caricare il caso. Controlla la connessione e ricarica la pagina.", 'ko'); return; }
   const P = hydrate(C);
-  S = { id, key: C.key, n, idx: i, P, place: new Array(P.n).fill(-1), marks: new Set(), sel: null, mode: 'place', hist: [], hints: 0, elapsed: 0, solved: false, struck: new Set(), hintCell: -1, resetArm: false, accused: false, focus: null, moved: -1 };
+  S = { id, key: C.key, n, idx: i, P, place: new Array(P.n).fill(-1), marks: new Set(), sel: null, mode: 'place', hist: [], hints: 0, elapsed: 0, solved: false, struck: new Set(), hintCell: -1, resetArm: false, accused: false, focus: null, moved: -1, cleared: new Set(), early: null };
   const saved = store.get(saveKey(), null);
   if (saved && Array.isArray(saved.place) && saved.place.length === P.n) {
-    Object.assign(S, { place: saved.place, marks: new Set(saved.marks || []), hints: saved.hints || 0, elapsed: saved.elapsed || 0, solved: !!saved.solved, accused: !!saved.accused, struck: new Set(saved.struck || []) });
+    Object.assign(S, { place: saved.place, marks: new Set(saved.marks || []), hints: saved.hints || 0, elapsed: saved.elapsed || 0, solved: !!saved.solved, accused: !!saved.accused, struck: new Set(saved.struck || []), cleared: new Set(saved.cleared || []) });
   }
   // un caso risolto resta sempre con la soluzione sulla mappa
   if (solvedSet().has(C.key) || S.solved) {
@@ -239,7 +239,7 @@ function renderBoard() {
 }
 function renderTray() {
   const P = S.P, fc = S.focus != null && !S.solved ? P.clues[S.focus] : null;
-  $('#tray').innerHTML = P.persons.map((p, i) => `<button type="button" class="person${S.place[i] >= 0 ? ' placed' : ''}${p.victim ? ' vic' : ''}${fc && (fc.a === i || fc.b === i) ? ' cited' : ''}" data-p="${i}" aria-pressed="${S.sel === i}" style="--c:${p.color}" title="${p.name}, ${p.role}${p.victim ? ' (vittima)' : ''}">
+  $('#tray').innerHTML = P.persons.map((p, i) => `<button type="button" class="person${S.place[i] >= 0 ? ' placed' : ''}${S.cleared.has(i) ? ' cleared' : ''}${p.victim ? ' vic' : ''}${fc && (fc.a === i || fc.b === i) ? ' cited' : ''}" data-p="${i}" aria-pressed="${S.sel === i}" style="--c:${p.color}" title="${p.name}, ${p.role}${p.victim ? ' (vittima)' : ''}">
     <span class="ph">${face(p)}</span><span class="nm"><b>${p.name}</b><small>${p.role}</small></span></button>`).join('');
   $('#pips').innerHTML = P.persons.map((p, i) => `<i class="${S.place[i] >= 0 ? 'on' : ''}" style="--c:${p.victim ? '#b5283c' : p.color}"></i>`).join('');
   $('#found').textContent = `${S.place.filter(c => c >= 0).length} su ${P.n} sistemati`;
@@ -307,6 +307,10 @@ function renderTools() {
   $('#modeMark').setAttribute('aria-pressed', S.mode === 'mark');
   $('#undoBtn').disabled = !S.hist.length || S.solved;
   $('#hintBtn').disabled = S.solved;
+  // accusa anticipata: solo dall'8×8 in su, e si accende quando la vittima è sulla mappa
+  const eb = $('#earlyBtn'), canEarly = S.P.n >= EARLY_MIN && !S.solved;
+  eb.hidden = !canEarly; eb.classList.toggle('off', S.place[S.P.n - 1] < 0); $('#layout').classList.toggle('has-early', canEarly);
+  eb.title = S.place[S.P.n - 1] < 0 ? 'Prima metti la vittima sulla mappa' : 'Accusa adesso, senza finire la mappa';
   $('#resetBtn').innerHTML = S.resetArm ? 'Sicuro?<span class="lbl"> Tocca ancora</span>' : '⟲<span class="lbl"> Ricomincia</span>';
 }
 const ACCUSE_MSG = '<span>Tutti al posto giusto! Ora tocca a te.</span><button type="button" class="btn primary cta" data-act="accuse">🔎 Indica il colpevole</button>';
@@ -393,7 +397,7 @@ function hint() {
 }
 function reset() {
   if (!S.resetArm) { S.resetArm = true; renderTools(); setTimeout(() => { if (S) { S.resetArm = false; renderTools(); } }, 3000); return; }
-  Object.assign(S, { resetArm: false, place: new Array(S.P.n).fill(-1), marks: new Set(), sel: null, hist: [], hints: 0, elapsed: 0, solved: false, accused: false, struck: new Set(), hintCell: -1, focus: null });
+  Object.assign(S, { resetArm: false, place: new Array(S.P.n).fill(-1), marks: new Set(), sel: null, hist: [], hints: 0, elapsed: 0, solved: false, accused: false, struck: new Set(), hintCell: -1, focus: null, cleared: new Set(), early: null });
   save(); renderAll(); setStatus('Si ricomincia da capo. Buona indagine!');
 }
 function step(d) {
@@ -447,6 +451,7 @@ function openRules() {
   </ol>
   <p><b>Come muoverti:</b> tocca una persona, poi la casella; oppure trascinala sulla mappa. Per spostarla, toccala o trascinala di nuovo. Con <b>Segna ✕</b> segni le caselle dove sei sicuro che non c'è nessuno (anche sopra i mobili).</p>
   <p><b>Indizi:</b> quando scegli una persona, i suoi indizi si mettono in evidenza. Tocca un indizio per <b>metterlo da parte</b> quando l'hai usato (va in fondo, lo ritocchi e torna su). La lente 🔍 accende sulla mappa la stanza e gli oggetti di cui parla.</p>
+  <p><b>Ho capito chi è!</b> Nei casi dall'8×8 in su, dopo aver messo la vittima sulla mappa puoi accusare subito, senza sistemare tutti. Se indovini il caso è chiuso; se sbagli conta come un aiuto usato e quella persona è scagionata.</p>
   <p><b>Aiutini</b>: se li accendi, righe e colonne già occupate si riempiono di righine e gli indizi diventano verdi o rossi. Per una sfida vera, lasciali spenti!</p>
   <div class="row"><button type="button" class="btn primary" data-close data-focus>Inizia a indagare</button><button type="button" class="btn" data-archive>Scegli un caso</button></div>`);
   store.set('gq2:seenRules', true);
@@ -489,6 +494,33 @@ function openAccuse() {
   <div class="lineup">${P.persons.slice(0, -1).map((p, i) => `<button type="button" data-accuse="${i}"><span class="ph" style="--c:${p.color}">${face(p)}</span><b>${p.name}</b><small>${p.role}</small></button>`).join('')}</div>
   <div class="row"><button type="button" class="btn" data-close>Guarda ancora la mappa</button></div>`, true);
 }
+/* Accusa anticipata: si può indicare il colpevole prima di aver sistemato tutti (solo mappe grandi).
+   Giusta = caso chiuso con le stelle del momento. Sbagliata = conta come un aiuto usato e la persona è scagionata.
+   "Occhio di lince" resta possibile solo a chi indovina al primo colpo, perché ogni errore è un aiuto. */
+const EARLY_MIN = 8;
+function openEarly(pick, msg) {
+  const P = S.P, st = starsOf(S.hints), after = starsOf(S.hints + 1);
+  openModal(`<h2>Hai capito chi è?</h2>
+  <p id="earlyMsg">${msg || `Puoi accusare adesso, senza finire la mappa. Se indovini il caso è chiuso. <b>Se sbagli conta come un aiuto usato</b>${after < st ? ' (perdi una stella)' : ''} e quella persona viene scagionata.`}</p>
+  <p class="stake">Se indovini adesso: <b>${'★'.repeat(st)}${'☆'.repeat(3 - st)}</b> · +${S.n * st} punti</p>
+  <div class="lineup">${P.persons.slice(0, -1).map((p, i) => `<button type="button" data-pick="${i}" aria-pressed="${pick === i}" class="${S.cleared.has(i) ? 'cleared' : ''}" ${S.cleared.has(i) ? 'aria-disabled="true"' : ''}><span class="ph" style="--c:${p.color}">${face(p)}</span><b>${p.name}</b><small>${p.role}</small></button>`).join('')}</div>
+  <div class="row"><button type="button" class="btn primary" id="earlyGo" data-who="${pick != null ? pick : ''}" ${pick == null ? 'disabled' : 'data-focus'}>${pick != null ? 'Accuso ' + P.persons[pick].name : 'Scegli un sospettato'}</button><button type="button" class="btn" data-close>Ci penso ancora</button></div>`, true);
+}
+function earlyAccuse(i) {
+  const P = S.P;
+  if (S.solved || S.cleared.has(i)) return;
+  if (i !== P.murderer) {
+    S.hints++; S.cleared.add(i); refresh();
+    const st = starsOf(S.hints);
+    openEarly(null, `No! ${chip(i)} è innocente. Questo errore conta come un aiuto: ora puoi arrivare al massimo a ${'★'.repeat(st)}${'☆'.repeat(3 - st)}.`);
+    const m = $('#modal'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
+    setStatus(`${P.persons[i].name} è innocente. Hai usato un aiuto.`, 'ko');
+    return;
+  }
+  S.early = S.place.filter((c, p) => c !== P.sol[p]).length;
+  Object.assign(S, { place: [...P.sol], marks: new Set(), sel: null, focus: null, hintCell: -1, solved: true });
+  refresh(); accuse(i);
+}
 function accuse(i) {
   const P = S.P;
   if (i === P.murderer) {
@@ -507,6 +539,7 @@ function openWin() {
   const P = S.P, sc = P.sc, M = P.murderer, V = P.n - 1, D = P.roomDefs[P.room[P.sol[V]]];
   const stars = S.hints === 0 ? '★★★' : S.hints <= 2 ? '★★☆' : '★☆☆';
   openModal(`<div class="verdict"><span class="ph" style="--c:${P.persons[M].color}">${face(P.persons[M])}</span><span class="bigstamp">Caso chiuso</span></div>
+  ${S.early != null ? `<p class="stake">Accusa anticipata: hai capito tutto con ${S.early === 1 ? 'una persona' : S.early + ' persone'} ancora da sistemare!</p>` : ''}
   <p>È stat${oa(P.persons[M].g)} ${chip(M)}, ${P.persons[M].role}! Era ${D.in}, da sol${oa(P.persons[M].g)} con ${chip(V)}.</p>
   <p>${fill(sc.epilogues[P.story.epi], P)}</p>
   <p class="stars-big">${stars}</p>
@@ -582,6 +615,11 @@ $('#status').addEventListener('click', e => {
   if (b.dataset.act === 'accuse') openAccuse();
   else if (b.dataset.act === 'win') openWin();
   else if (b.dataset.act === 'nextu') { const nu = nextUnsolved(S.id); nu ? openCase(nu) : openArchive(); }
+});
+$('#earlyBtn').addEventListener('click', () => {
+  if (S.solved) return;
+  if (S.place[S.P.n - 1] < 0) return setStatus(`Prima metti sulla mappa ${chip(S.P.n - 1)}: per accusare devi sapere dov'era la vittima.`);
+  openEarly();
 });
 $('#undoBtn').addEventListener('click', undo);
 $('#hintBtn').addEventListener('click', hint);
@@ -665,6 +703,8 @@ $('#overlay').addEventListener('click', e => {
   const t = e.target;
   if (t.id === 'overlay' || t.closest('[data-close]')) return closeModal();
   if (t.closest('[data-mail]')) return revealMail();
+  const pk = t.closest('[data-pick]'); if (pk) { if (!S.cleared.has(+pk.dataset.pick)) openEarly(+pk.dataset.pick); return; }
+  const eg = t.closest('#earlyGo'); if (eg) { if (eg.dataset.who !== '') earlyAccuse(+eg.dataset.who); return; }
   if (t.closest('[data-nextu]')) { closeModal(); const nu = nextUnsolved(S.id); return nu ? openCase(nu) : openArchive(); }
   if (t.closest('[data-archive]')) return openArchive();
   const sz = t.closest('[data-size]'); if (sz) return openArchive(+sz.dataset.size);

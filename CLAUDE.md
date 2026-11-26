@@ -83,6 +83,9 @@ dentro la cartella del progetto (`.playwright-mcp/`, ignorata da git).
 - La **vittima** ha sempre il segno 💫 (foto, pedina, nome negli indizi).
 - **Telefono (≤900px)**: due schede a tutto schermo, «Mappa» (mappa sempre intera + comandi + persone sotto) e «Indizi» (fascicolo, indizi, legenda).
   Si cambia con uno swipe orizzontale o dalle linguette; lo swipe non parte da una persona o da una casella occupata (lì si trascina).
+- **Accusa anticipata** (solo dall'8×8 in su, `EARLY_MIN`): pulsante «Ho capito chi è!» sopra la mappa, attivo dopo aver messo la vittima.
+  Giusta = caso chiuso con le stelle del momento; sbagliata = conta come un aiuto (`S.hints++`) e la persona è scagionata (`S.cleared`).
+  «Occhio di lince» resta possibile solo indovinando al primo colpo (ogni errore è un aiuto, e il distintivo vuole zero aiuti).
 - Mappa completa e giusta → popup accusa. Se chiuso, la barra di stato verde mostra **"Indica il colpevole"**.
   Dopo l'accusa: "Rivedi il finale" e "Prossimo caso ›" (= prossimo non risolto).
 - Aiuto 💡: se qualcuno è nel posto sbagliato lo toglie, altrimenti piazza la persona con più indizi. Stelle: 0 aiuti = 3, ≤2 = 2, altrimenti 1.
@@ -152,3 +155,4 @@ senza una migrazione, altrimenti tutti perdono i progressi. Il prefisso `gq` vie
   scelta in evidenza, fascicolo e legenda richiudibili, foto che si adattano, ✕ ovunque, segno della vittima, telefono a due schede con swipe.
   **Aiutini spenti di default per tutti** (chiave nuova `gq3:helpers`): Giovanni vuole che i ragazzi ragionino da soli.
   Prototipo di riferimento: https://claude.ai/artifact/LhqYdzD84F4apD8TqMtCwR
+- **2026-11-26** — Accusa anticipata dall'8×8 in su (sotto sarebbe un tiro a indovinare): vedi «Come funziona il gioco».
