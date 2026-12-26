@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Zio Gio si è trasferito</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7cf1d">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<style>
+@font-face { font-family: 'Bowlby One'; src: url('trasloco/bowlby-one.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Gabarito'; src: url('trasloco/gabarito.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+:root { color-scheme: light; --ink: #17120f; --yellow: #f7cf1d; --red: #e3161b; --cobalt: #1748b8; --display: 'Bowlby One', 'Arial Black', sans-serif; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--yellow); color: var(--ink); font: 500 1.2rem/1.45 'Gabarito', 'Trebuchet MS', sans-serif; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+main { min-height: 100%; display: flex; flex-direction: column; gap: 10px; overflow-x: clip;
+  padding: max(22px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
+.text { position: relative; z-index: 1; }
+.brand { display: flex; align-items: center; gap: 12px; font: 400 1.35rem/1 var(--display); }
+.brand svg { display: block; height: 52px; width: auto; }
+h1 { font: 400 clamp(2.1rem, 10.2vw, 2.9rem)/1.02 var(--display); margin: 18px 0 10px; text-wrap: balance; }
+p { margin: 0; max-width: 34em; text-wrap: pretty; }
+.go { display: grid; place-items: center; min-height: 60px; margin: 18px 0 16px; padding: 0 26px; border: 3px solid var(--ink); border-radius: 14px; background: var(--red); color: #fff;
+  font: 400 1.3rem/1 var(--display); text-decoration: none; box-shadow: 0 5px 0 var(--ink); transition: transform .08s, box-shadow .08s; }
+.go:active { transform: translateY(5px); box-shadow: none; }
+.go:focus-visible { outline: 4px solid var(--cobalt); outline-offset: 3px; }
+.where { font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+.where a { color: inherit; display: inline-block; font-size: min(1.05rem, 4.5vw); }
+[role=alert]:not(:empty) { margin-bottom: 14px; font-weight: 700; color: #8f0b10; }
+.go[aria-busy] { opacity: .75; pointer-events: none; }
+.scene { position: relative; flex: 1 0 280px; margin: 0 -14px; }
+.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.scene text { font-family: var(--display); }
+@media (min-width: 560px) { .go { justify-self: start; max-width: 420px; } }
+@media (min-width: 760px) and (orientation: portrait) { main { padding: 48px 48px 0; } .brand { font-size: 2rem; } .brand svg { height: 84px; } h1 { font-size: 4rem; margin: 34px 0 16px; } p { font-size: 1.5rem; } .go { min-height: 68px; margin: 28px 0 20px; font-size: 1.5rem; } }
+@media (min-width: 760px) and (orientation: landscape) {
+  main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; width: min(1240px, 100%); margin: 0 auto; padding-top: 32px; padding-left: max(32px, env(safe-area-inset-left)); overflow: visible; }
+  .text { align-self: center; padding-bottom: 14vh; }
+  .brand { font-size: clamp(1.3rem, 2.3vw, 1.9rem); }
+  .brand svg { height: clamp(56px, 7vw, 84px); }
+  h1 { font-size: clamp(2.2rem, 4.9vw, 3.9rem); margin: 26px 0 16px; }
+  p { font-size: clamp(1.15rem, 1.7vw, 1.4rem); }
+  .go { display: inline-grid; margin: 26px 0 18px; }
+  .scene { margin: 0; min-height: min(620px, 80vh); }
+}
+@media (min-width: 760px) and (orientation: landscape) and (max-height: 520px) { .where { display: none; } main { padding-top: 14px; } .text { padding-bottom: 14px; } .text { padding-bottom: 52px; } .brand svg { height: 36px; } .brand { font-size: 1.1rem; } h1 { font-size: 1.75rem; margin: 10px 0 6px; } p { font-size: 1rem; } .go { min-height: 46px; margin: 10px 0 0; font-size: 1.1rem; } .scene { min-height: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .up { animation: up .55s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+  .up.b { animation-delay: .08s; } .up.c { animation-delay: .16s; } .up.d { animation-delay: .26s; }
+  @keyframes up { from { transform: translateY(190px); } }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="text">
+    <div class="brand"><svg viewBox="4 20 406 222" aria-hidden="true"><g transform="translate(86 132) rotate(-12)"><rect x="-62" y="-86" width="124" height="186" rx="18" fill="#17120f"/><rect x="-62" y="-94" width="124" height="186" rx="18" fill="#fff" stroke="#17120f" stroke-width="8"/><path transform="translate(-35.4 17.2) scale(0.0506 -0.0506)" fill="#e3161b" d="M1351 1379 1348 1179V1166Q1333 1066 1129 844L1052 760Q923 608 843 510L729 371H782L1362 379Q1377 379 1377 201V89L1379 24Q1379 -8 1366 -16Q1354 -25 1322 -25H1296L97 -35Q69 -35 55 -29Q41 -23 26 -1Q26 272 19 339L35 352L176 523Q486 911 657 1116L362 1113L288 1111Q179 1108 69 1108Q58 1114 60 1138Q61 1162 59 1176V1195L60 1203V1262L51 1491L52 1497Q54 1497 61 1493Q87 1493 258 1493Q428 1493 1070 1503L1287 1506Q1321 1505 1337 1494Q1353 1482 1353 1445L1351 1389Z"/><path d="M0 38C-52 2-44-36-22-36-9-36 0-26 0-18 0-26 9-36 22-36 44-36 52 2 0 38z" transform="translate(0 60) scale(.42)" fill="#e3161b"/></g>
+<g transform="translate(322 132) rotate(11)"><rect x="-68" y="-60" width="136" height="136" rx="28" fill="#17120f"/><rect x="-68" y="-68" width="136" height="136" rx="28" fill="#0c6b34" stroke="#17120f" stroke-width="8"/><path transform="translate(-35.6 31.4) scale(0.0425 -0.0425)" fill="#fff" d="M1613 58Q1613 57 1614 54L1611 46H1612V44Q1612 42 1611 41Q1564 5 1382 -25Q1199 -55 1130 -55Q1062 -55 1054 -54L1003 -57Q923 -62 911 -62Q491 -62 272 149Q52 360 52 748Q52 1137 288 1338Q525 1539 929 1539Q1003 1539 1112 1525Q1220 1511 1302 1484Q1402 1443 1474 1366Q1545 1288 1567 1194Q1571 1168 1576 1112Q1582 1057 1586 1031Q1580 1016 1543 1016L1035 1025Q1031 1027 1025 1052V1049Q1007 1130 954 1148Q930 1157 891 1157Q852 1157 818 1144Q783 1131 760 1108Q737 1085 719 1054Q701 1024 692 989Q683 954 676 917Q669 880 668 844Q666 808 664 775Q663 742 664 720Q665 699 665 692V623Q665 558 671 532Q677 507 685 476Q693 446 704 430Q743 375 788 354Q834 332 930 332Q1027 332 1114 361L1119 519L1047 525L1037 520H933L921 519L896 545Q894 562 894 599V823Q894 840 918 857H985Q1072 857 1180 855H1190Q1288 853 1339 853H1399L1422 854Q1600 854 1625 831L1613 72Z"/><circle cx="-45" cy="-45" r="10" fill="#f7cf1d"/><circle cx="45" cy="45" r="10" fill="#f7cf1d"/></g>
+<g transform="translate(204 142)"><circle cy="8" r="76" fill="#17120f"/><circle r="76" fill="#1748b8" stroke="#17120f" stroke-width="8"/><circle r="59" fill="none" stroke="#f7cf1d" stroke-width="7" stroke-dasharray="23.2 13.9"/><path transform="translate(-32.5 28.6) scale(0.0387 -0.0387)" fill="#fff" d="M1613 58Q1613 57 1614 54L1611 46H1612V44Q1612 42 1611 41Q1564 5 1382 -25Q1199 -55 1130 -55Q1062 -55 1054 -54L1003 -57Q923 -62 911 -62Q491 -62 272 149Q52 360 52 748Q52 1137 288 1338Q525 1539 929 1539Q1003 1539 1112 1525Q1220 1511 1302 1484Q1402 1443 1474 1366Q1545 1288 1567 1194Q1571 1168 1576 1112Q1582 1057 1586 1031Q1580 1016 1543 1016L1035 1025Q1031 1027 1025 1052V1049Q1007 1130 954 1148Q930 1157 891 1157Q852 1157 818 1144Q783 1131 760 1108Q737 1085 719 1054Q701 1024 692 989Q683 954 676 917Q669 880 668 844Q666 808 664 775Q663 742 664 720Q665 699 665 692V623Q665 558 671 532Q677 507 685 476Q693 446 704 430Q743 375 788 354Q834 332 930 332Q1027 332 1114 361L1119 519L1047 525L1037 520H933L921 519L896 545Q894 562 894 599V823Q894 840 918 857H985Q1072 857 1180 855H1190Q1288 853 1339 853H1399L1422 854Q1600 854 1625 831L1613 72Z"/></g></svg><span>ZioGioGames</span></div>
+    <h1>Zio Gio si è trasferito!</h1>
+    <p>Qui non c’era più spazio per tutti i giochi creati con amore per i suoi nipoti. Sul nuovo sito li troverai tutti, catalogati per bene!</p>
+    <a class="go" id="go" href="https://ziogiogames.giovanni-lombi.workers.dev/">Vai al nuovo sito</a>
+    <p id="err" role="alert"></p>
+    <p class="where">Il nuovo indirizzo: <a href="https://ziogiogames.giovanni-lombi.workers.dev/">ziogiogames.giovanni-lombi.workers.dev</a></p>
+  </div>
+  <div class="scene">
+    <svg viewBox="-40 0 800 640" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Uno scatolone da trasloco da cui spuntano le carte da gioco e la carta di ZioGioGames">
+      <defs><clipPath id="photo"><rect x="10" y="10" width="284" height="412" rx="22"/></clipPath></defs>
+      <rect x="-3000" y="548" width="6800" height="1200" fill="#1748b8"/>
+      <path d="M96 612h540l70-46H590z" fill="#10358c"/>
+      <g stroke="#17120f" stroke-width="7" stroke-linejoin="round">
+        <path d="M130 402 176 350H544L590 402z" fill="#6b431a"/>
+      </g>
+      <g transform="translate(200 440) rotate(-44)"><g class="up c"><image href="trasloco/leone.svg" x="-64" y="-272" width="128" height="211"/></g></g>
+      <g transform="translate(520 440) rotate(44)"><g class="up c"><image href="trasloco/drago.svg" x="-64" y="-272" width="128" height="211"/></g></g>
+      <g transform="translate(236 440) rotate(-27)"><g class="up b"><image href="trasloco/re-denari.webp" x="-66" y="-344" width="132" height="218"/><rect x="-66" y="-344" width="132" height="218" rx="10" fill="none" stroke="#17120f" stroke-width="5"/></g></g>
+      <g transform="translate(484 440) rotate(27)"><g class="up b"><rect x="-66" y="-344" width="132" height="198" rx="10" fill="#fff"/><image href="trasloco/twindoku.svg" x="-66" y="-344" width="132" height="198"/><rect x="-66" y="-344" width="132" height="198" rx="10" fill="none" stroke="#17120f" stroke-width="5"/></g></g>
+      <g transform="translate(268 440) rotate(-12)"><g class="up"><rect x="-68" y="-404" width="136" height="204" rx="10" fill="#fff"/><image href="trasloco/asso-cuori.webp" x="-68" y="-404" width="136" height="204"/><rect x="-68" y="-404" width="136" height="204" rx="10" fill="none" stroke="#17120f" stroke-width="5"/></g></g>
+      <g transform="translate(452 440) rotate(12)"><g class="up"><rect x="-68" y="-404" width="136" height="204" rx="10" fill="#fff"/><image href="trasloco/re-cuori.webp" x="-68" y="-404" width="136" height="204"/><rect x="-68" y="-404" width="136" height="204" rx="10" fill="none" stroke="#17120f" stroke-width="5"/></g></g>
+      <g transform="translate(222 26) scale(.88) rotate(2 152 420)"><g class="up d">
+        <rect x="6" y="6" width="292" height="500" rx="26" fill="#fff" stroke="#17120f" stroke-width="9"/>
+        <text x="44" y="66" text-anchor="middle" font-size="52" fill="#e3161b">G</text><path d="M0 38C-52 2-44-36-22-36-9-36 0-26 0-18 0-26 9-36 22-36 44-36 52 2 0 38z" transform="translate(44 98) scale(.38)" fill="#e3161b"/>
+        <g transform="translate(17 120) scale(.655)"><g transform="translate(86 132) rotate(-12)"><rect x="-62" y="-86" width="124" height="186" rx="18" fill="#17120f"/><rect x="-62" y="-94" width="124" height="186" rx="18" fill="#fff" stroke="#17120f" stroke-width="8"/><path transform="translate(-35.4 17.2) scale(0.0506 -0.0506)" fill="#e3161b" d="M1351 1379 1348 1179V1166Q1333 1066 1129 844L1052 760Q923 608 843 510L729 371H782L1362 379Q1377 379 1377 201V89L1379 24Q1379 -8 1366 -16Q1354 -25 1322 -25H1296L97 -35Q69 -35 55 -29Q41 -23 26 -1Q26 272 19 339L35 352L176 523Q486 911 657 1116L362 1113L288 1111Q179 1108 69 1108Q58 1114 60 1138Q61 1162 59 1176V1195L60 1203V1262L51 1491L52 1497Q54 1497 61 1493Q87 1493 258 1493Q428 1493 1070 1503L1287 1506Q1321 1505 1337 1494Q1353 1482 1353 1445L1351 1389Z"/><path d="M0 38C-52 2-44-36-22-36-9-36 0-26 0-18 0-26 9-36 22-36 44-36 52 2 0 38z" transform="translate(0 60) scale(.42)" fill="#e3161b"/></g>
+<g transform="translate(322 132) rotate(11)"><rect x="-68" y="-60" width="136" height="136" rx="28" fill="#17120f"/><rect x="-68" y="-68" width="136" height="136" rx="28" fill="#0c6b34" stroke="#17120f" stroke-width="8"/><path transform="translate(-35.6 31.4) scale(0.0425 -0.0425)" fill="#fff" d="M1613 58Q1613 57 1614 54L1611 46H1612V44Q1612 42 1611 41Q1564 5 1382 -25Q1199 -55 1130 -55Q1062 -55 1054 -54L1003 -57Q923 -62 911 -62Q491 -62 272 149Q52 360 52 748Q52 1137 288 1338Q525 1539 929 1539Q1003 1539 1112 1525Q1220 1511 1302 1484Q1402 1443 1474 1366Q1545 1288 1567 1194Q1571 1168 1576 1112Q1582 1057 1586 1031Q1580 1016 1543 1016L1035 1025Q1031 1027 1025 1052V1049Q1007 1130 954 1148Q930 1157 891 1157Q852 1157 818 1144Q783 1131 760 1108Q737 1085 719 1054Q701 1024 692 989Q683 954 676 917Q669 880 668 844Q666 808 664 775Q663 742 664 720Q665 699 665 692V623Q665 558 671 532Q677 507 685 476Q693 446 704 430Q743 375 788 354Q834 332 930 332Q1027 332 1114 361L1119 519L1047 525L1037 520H933L921 519L896 545Q894 562 894 599V823Q894 840 918 857H985Q1072 857 1180 855H1190Q1288 853 1339 853H1399L1422 854Q1600 854 1625 831L1613 72Z"/><circle cx="-45" cy="-45" r="10" fill="#f7cf1d"/><circle cx="45" cy="45" r="10" fill="#f7cf1d"/></g>
+<g transform="translate(204 142)"><circle cy="8" r="76" fill="#17120f"/><circle r="76" fill="#1748b8" stroke="#17120f" stroke-width="8"/><circle r="59" fill="none" stroke="#f7cf1d" stroke-width="7" stroke-dasharray="23.2 13.9"/><path transform="translate(-32.5 28.6) scale(0.0387 -0.0387)" fill="#fff" d="M1613 58Q1613 57 1614 54L1611 46H1612V44Q1612 42 1611 41Q1564 5 1382 -25Q1199 -55 1130 -55Q1062 -55 1054 -54L1003 -57Q923 -62 911 -62Q491 -62 272 149Q52 360 52 748Q52 1137 288 1338Q525 1539 929 1539Q1003 1539 1112 1525Q1220 1511 1302 1484Q1402 1443 1474 1366Q1545 1288 1567 1194Q1571 1168 1576 1112Q1582 1057 1586 1031Q1580 1016 1543 1016L1035 1025Q1031 1027 1025 1052V1049Q1007 1130 954 1148Q930 1157 891 1157Q852 1157 818 1144Q783 1131 760 1108Q737 1085 719 1054Q701 1024 692 989Q683 954 676 917Q669 880 668 844Q666 808 664 775Q663 742 664 720Q665 699 665 692V623Q665 558 671 532Q677 507 685 476Q693 446 704 430Q743 375 788 354Q834 332 930 332Q1027 332 1114 361L1119 519L1047 525L1037 520H933L921 519L896 545Q894 562 894 599V823Q894 840 918 857H985Q1072 857 1180 855H1190Q1288 853 1339 853H1399L1422 854Q1600 854 1625 831L1613 72Z"/></g></g>
+        <g transform="rotate(-4 152 386)"><rect x="-2" y="350" width="308" height="58" rx="12" fill="#e3161b" stroke="#17120f" stroke-width="8"/><text x="152" y="392.94" text-anchor="middle" font-size="41" fill="#fff">By zio Gio</text></g>
+      </g></g>
+      <g stroke="#17120f" stroke-width="7" stroke-linejoin="round">
+        <path d="M130 402h460v206H130z" fill="#cf9650"/>
+        <path d="M130 402h460l22 48H108z" fill="#e6b877"/>
+      </g>
+      <g transform="rotate(-2 290 530)"><rect x="158" y="482" width="290" height="96" rx="10" fill="#fff" stroke="#17120f" stroke-width="6"/><text x="176" y="540" font-size="25" fill="#17120f">Per i nipoti</text><path d="M0 38C-52 2-44-36-22-36-9-36 0-26 0-18 0-26 9-36 22-36 44-36 52 2 0 38z" transform="translate(420 532) scale(.34)" fill="#e3161b"/></g>
+      <path d="M480 572v-46h-14l24-32 24 32h-14v46zM536 572v-46h-14l24-32 24 32h-14v46zM466 580h104v9H466z" fill="#17120f"/>
+    </svg>
+  </div>
+</main>
+<script>
+// Vecchio sito: raccoglie le vittorie e i casi risolti rimasti solo su questo dispositivo e li consegna al nuovo, che li riceve con un codice usa e getta.
+// Le partite a metà non si portano. Qui non si cancella niente: se qualcosa va storto si può riprovare.
+const SITE = 'https://ziogiogames.giovanni-lombi.workers.dev';
+const read = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+const small = (it) => JSON.stringify(it.v).length < 30000;
+const T = 1; // salvataggi senza data: se sul nuovo sito c'è già qualcosa, vale quello
+
+/** Un numero a caso per dispositivo: così le stesse vittorie non si importano due volte. */
+function device(key) {
+  let id = read(key, null);
+  if (!id) {
+    id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    try { localStorage.setItem(key, JSON.stringify(id)); } catch { return null; }
+  }
+  return id;
+}
+
+const COLLECT = {
+  twinscards() {
+    const s = read('twinscards', null);
+    if (!s) return null;
+    const wins = {
+      'ruba-mazzo': s.score, scopa: s.scopaWins, uno: s.unoWins, briscola: s.briscolaWins, 'sette-e-mezzo': s.setteWins, 'uomo-nero': s.uomoWins,
+      dubito: s.dubitoWins, 'scala-40': s.scalaWins, memory: s.memoryWins, solitario: [s.solWins | 0, Math.max(0, (s.solPlayed | 0) - (s.solWins | 0) - (s.solMatch ? 1 : 0))],
+    };
+    for (const [g, w] of Object.entries(wins)) if (!Array.isArray(w) || !(w[0] || w[1])) delete wins[g];
+    if (!Object.keys(wins).length) return null;
+    // con le vittorie passano anche le preferenze (mazzo, suoni, punti)
+    const saves = Object.entries(s).filter(([k, v]) => v != null && !k.endsWith('Match') && !(Array.isArray(v) && !v.some(Boolean))).map(([k, v]) => ({ k: `c:${k}`, v, t: T })).filter(small);
+    return { device: device('zgg:dispositivo'), data: { wins, saves } };
+  },
+  twindoku() {
+    const cases = (prefix) => { try { return Object.keys(localStorage).filter((k) => k.startsWith(`${prefix}case:`)).map((k) => [k.slice(prefix.length + 5), read(k, null)]).filter(([, st]) => st && Array.isArray(st.place)); } catch { return []; } };
+    const facts = (prefix) => cases(prefix).filter(([, st]) => st.solved).map(([key, st]) => ({ key, hints: st.hints | 0, secs: st.elapsed | 0 }));
+    // quelli dei detective e quelli in attesa di essere inviati; il nuovo sito chiede solo di quelli che il profilo non ha già
+    const mine = read('tw:profiles', []).flatMap(({ id }) => [...facts(`tw:p${id}:`), ...read(`tw:p${id}:queue`, []).map(({ key, hints, secs }) => ({ key, hints, secs }))]);
+    // casi fatti senza profilo, se non erano già stati aggiunti a un detective
+    const states = Object.fromEntries(cases('gq3:'));
+    const guest = read('gq2:imported', false) ? [] : read('gq3:solved', []).map((key) => ({ key, hints: states[key]?.hints | 0, secs: states[key]?.elapsed | 0 }));
+    const solved = [...mine, ...guest];
+    return solved.length ? { device: device('tw:dispositivo'), data: { solved } } : null;
+  },
+};
+
+const go = document.querySelector('#go'), err = document.querySelector('#err');
+go.addEventListener('click', async (e) => {
+  e.preventDefault();
+  let pack = null;
+  try { pack = COLLECT['twindoku'](); } catch { /* dati rovinati: si va al nuovo sito senza */ }
+  if (!pack) { location.href = `${SITE}/`; return; }
+  go.setAttribute('aria-busy', 'true');
+  go.textContent = 'Preparo le tue partite…';
+  err.textContent = '';
+  try {
+    const stop = new AbortController();
+    setTimeout(() => stop.abort(), 10000);
+    const r = await fetch(`${SITE}/api/handoff`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: 'twindoku', ...pack }), signal: stop.signal });
+    if (!r.ok) throw new Error();
+    const { code } = await r.json();
+    location.href = code ? `${SITE}/entra/#trasloco-${code}` : `${SITE}/`;
+  } catch {
+    err.textContent = 'Non riesco a portare le tue partite. Controlla la connessione e riprova.';
+  }
+  reset();
+});
+function reset() { go.removeAttribute('aria-busy'); go.textContent = 'Vai al nuovo sito'; }
+addEventListener('pageshow', (e) => { if (e.persisted) reset(); });
+</script>
+</body>
+</html>
