@@ -98,14 +98,12 @@ p { margin: 0; max-width: 34em; text-wrap: pretty; }
   </div>
 </main>
 <script>
-// Vecchio sito: raccoglie le vittorie e i casi risolti rimasti solo su questo dispositivo e li consegna al nuovo, che li riceve con un codice usa e getta.
+// Vecchio sito: raccoglie i casi di Twindoku risolti e rimasti solo su questo dispositivo e li consegna al nuovo, che li riceve con un codice usa e getta.
 // Le partite a metà non si portano. Qui non si cancella niente: se qualcosa va storto si può riprovare.
 const SITE = 'https://ziogiogames.giovanni-lombi.workers.dev';
 const read = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
-const small = (it) => JSON.stringify(it.v).length < 30000;
-const T = 1; // salvataggi senza data: se sul nuovo sito c'è già qualcosa, vale quello
 
-/** Un numero a caso per dispositivo: così le stesse vittorie non si importano due volte. */
+/** Un numero a caso per dispositivo: così gli stessi casi non si importano due volte. */
 function device(key) {
   let id = read(key, null);
   if (!id) {
@@ -116,19 +114,7 @@ function device(key) {
 }
 
 const COLLECT = {
-  twinscards() {
-    const s = read('twinscards', null);
-    if (!s) return null;
-    const wins = {
-      'ruba-mazzo': s.score, scopa: s.scopaWins, uno: s.unoWins, briscola: s.briscolaWins, 'sette-e-mezzo': s.setteWins, 'uomo-nero': s.uomoWins,
-      dubito: s.dubitoWins, 'scala-40': s.scalaWins, memory: s.memoryWins, solitario: [s.solWins | 0, Math.max(0, (s.solPlayed | 0) - (s.solWins | 0) - (s.solMatch ? 1 : 0))],
-    };
-    for (const [g, w] of Object.entries(wins)) if (!Array.isArray(w) || !(w[0] || w[1])) delete wins[g];
-    if (!Object.keys(wins).length) return null;
-    // con le vittorie passano anche le preferenze (mazzo, suoni, punti)
-    const saves = Object.entries(s).filter(([k, v]) => v != null && !k.endsWith('Match') && !(Array.isArray(v) && !v.some(Boolean))).map(([k, v]) => ({ k: `c:${k}`, v, t: T })).filter(small);
-    return { device: device('zgg:dispositivo'), data: { wins, saves } };
-  },
+  twinscards: () => null, // le carte ripartono da zero: si va dritti al nuovo sito
   twindoku() {
     const cases = (prefix) => { try { return Object.keys(localStorage).filter((k) => k.startsWith(`${prefix}case:`)).map((k) => [k.slice(prefix.length + 5), read(k, null)]).filter(([, st]) => st && Array.isArray(st.place)); } catch { return []; } };
     const facts = (prefix) => cases(prefix).filter(([, st]) => st.solved).map(([key, st]) => ({ key, hints: st.hints | 0, secs: st.elapsed | 0 }));
@@ -149,7 +135,7 @@ go.addEventListener('click', async (e) => {
   try { pack = COLLECT['twindoku'](); } catch { /* dati rovinati: si va al nuovo sito senza */ }
   if (!pack) { location.href = `${SITE}/`; return; }
   go.setAttribute('aria-busy', 'true');
-  go.textContent = 'Preparo le tue partite…';
+  go.textContent = 'Preparo i tuoi casi…';
   err.textContent = '';
   try {
     const stop = new AbortController();
@@ -159,7 +145,7 @@ go.addEventListener('click', async (e) => {
     const { code } = await r.json();
     location.href = code ? `${SITE}/entra/#trasloco-${code}` : `${SITE}/`;
   } catch {
-    err.textContent = 'Non riesco a portare le tue partite. Controlla la connessione e riprova.';
+    err.textContent = 'Non riesco a portare i tuoi casi. Controlla la connessione e riprova.';
   }
   reset();
 });
